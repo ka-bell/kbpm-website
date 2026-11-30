@@ -72,10 +72,36 @@
   },
   "ServicePaths": {
     "eyebrow": "Collaborate",
-    "headline": "Human creativity drives success. Our framework delivers it.",
-    "headlineLine1": "Human creativity drives success.",
-    "headlineLine2": "Our framework delivers it.",
-    "body": "Partner with us from start to finish or bring us in where you need us most."
+    "headline": "Step in where you are.",
+    "body": "Every product moves through these four phases. You can bring us in at any of them: at the start, halfway, or years after launch.",
+    "forExample": "For example",
+    "viewPhase": "View {phase} services",
+    "cards": {
+      "validate": {
+        "situation": "You have an idea and want to know what it's worth.",
+        "caseTag": "Mix Interiors · AI product finder",
+        "caseAria": "View the Mix Interiors case, AI product finder",
+        "caseAlt": "Mix Interiors — AI product finder"
+      },
+      "build": {
+        "situation": "You know what you want and need a team to build it.",
+        "caseTag": "Staatsloterij · Pad van 300",
+        "caseAria": "View the Staatsloterij case, Pad van 300",
+        "caseAlt": "Staatsloterij — Pad van 300"
+      },
+      "evolve": {
+        "situation": "Your product is live and needs to do more.",
+        "caseTag": "HopPlay · Vienna & Giethoorn",
+        "caseAria": "View the HopPlay case, Vienna & Giethoorn",
+        "caseAlt": "HopPlay — Vienna & Giethoorn"
+      },
+      "support": {
+        "situation": "It's live and has to keep running.",
+        "caseTag": "SpilNews · Mediahuis",
+        "caseAria": "View the SpilNews case, Mediahuis",
+        "caseAlt": "SpilNews — Mediahuis"
+      }
+    }
   },
   "WhyKbpm": {
     "eyebrow": "Experience and personality",

@@ -7,9 +7,9 @@ export const serviceListsByPhase = {
   validate: {
     widget: [
       "Website & Product Audit",
+      "Technical Feasibility Review",
       "Idea Validation",
       "Discovery Workshop",
-      "Technical Feasibility Review",
     ],
     all: [
       "Website & Product Audit",
@@ -60,8 +60,8 @@ export const serviceListsByPhase = {
   support: {
     widget: [
       "Maintenance Retainer",
-      "Hosting & Infrastructure Management",
       "Emergency Support",
+      "Hosting & Infrastructure Management",
       "Fractional CTO",
     ],
     all: [

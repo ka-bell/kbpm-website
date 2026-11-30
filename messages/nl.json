@@ -71,11 +71,37 @@
     "carouselAria": "Logo-carrousel positie"
   },
   "ServicePaths": {
-    "eyebrow": "Collaborate",
-    "headline": "Menselijke creativiteit drijft succes. Ons framework levert het.",
-    "headlineLine1": "Menselijke creativiteit drijft succes.",
-    "headlineLine2": "Ons framework levert het.",
-    "body": "Werk met ons van begin tot eind, of schakel ons in waar je ons het meest nodig hebt."
+    "eyebrow": "Samenwerken",
+    "headline": "Stap in waar je nu staat.",
+    "body": "Elk product doorloopt deze vier fases. Je kunt bij elke fase instappen, aan het begin, halverwege of jaren na de launch.",
+    "forExample": "Bijvoorbeeld",
+    "viewPhase": "Bekijk {phase}-diensten",
+    "cards": {
+      "validate": {
+        "situation": "Je hebt een idee en wilt weten wat het waard is.",
+        "caseTag": "Mix Interiors · AI-zoeker",
+        "caseAria": "Bekijk de case Mix Interiors, AI-zoeker",
+        "caseAlt": "Mix Interiors — AI-zoeker"
+      },
+      "build": {
+        "situation": "Je weet wat je wilt en zoekt een team dat het bouwt.",
+        "caseTag": "Staatsloterij · Pad van 300",
+        "caseAria": "Bekijk de case Staatsloterij, Het Pad van 300",
+        "caseAlt": "Staatsloterij — Het Pad van 300"
+      },
+      "evolve": {
+        "situation": "Je product is live en moet meer kunnen.",
+        "caseTag": "HopPlay · Wenen & Giethoorn",
+        "caseAria": "Bekijk de case HopPlay, Wenen & Giethoorn",
+        "caseAlt": "HopPlay — Wenen & Giethoorn"
+      },
+      "support": {
+        "situation": "Het staat live en moet blijven draaien.",
+        "caseTag": "SpilNews · Mediahuis",
+        "caseAria": "Bekijk de case SpilNews, Mediahuis",
+        "caseAlt": "SpilNews — Mediahuis"
+      }
+    }
   },
   "WhyKbpm": {
     "eyebrow": "Experience and personality",
