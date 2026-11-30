@@ -52,7 +52,9 @@ const VALIDATE_ORDER = [
 function offersFor(slug: ServiceSlug) {
   const offers = [...serviceListsByPhase[slug].all];
   if (slug !== "validate") return offers;
-  const rank = new Map(VALIDATE_ORDER.map((name, i) => [name, i]));
+  const rank = new Map<string, number>(
+    VALIDATE_ORDER.map((name, i) => [name, i]),
+  );
   return offers.sort((a, b) => (rank.get(a) ?? 99) - (rank.get(b) ?? 99));
 }
 
