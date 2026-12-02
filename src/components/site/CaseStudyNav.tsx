@@ -67,11 +67,12 @@ export function CaseStudyNav() {
 
   return (
     <div className="kbpm-hi-fi pointer-events-none fixed inset-x-0 bottom-0 z-50 flex justify-center px-3 pb-3 sm:px-6 sm:pb-5 lg:pb-6">
+      {/* Figma 3674:4564 — hugs its buttons: 30/20 padding, 15 gap, 50px buttons */}
       <nav
         aria-label="Case sections"
-        className="pointer-events-auto flex h-[56px] w-full max-w-[641px] items-center gap-1 rounded-full bg-[#1e1e1e]/75 px-1.5 backdrop-blur-[50px] sm:h-[72px] sm:gap-2 sm:px-3 lg:h-[90px] lg:px-4"
+        className="pointer-events-auto flex h-[56px] max-w-full items-center gap-1 rounded-full bg-black/25 px-1.5 backdrop-blur-[5px] sm:h-[72px] sm:gap-2 sm:px-4 lg:h-[90px] lg:gap-[15px] lg:px-[30px]"
       >
-        <ul className="flex min-w-0 flex-1 items-center gap-0.5 overflow-x-auto sm:gap-1">
+        <ul className="flex min-w-0 items-center gap-0.5 overflow-x-auto sm:gap-1 lg:gap-[15px]">
           {SECTIONS.map((section) => {
             const isActive = section.id === active;
             return (
@@ -80,10 +81,8 @@ export function CaseStudyNav() {
                   type="button"
                   onClick={() => goTo(section.id)}
                   aria-current={isActive ? "true" : undefined}
-                  className={`block whitespace-nowrap rounded-full px-2.5 py-2 font-mono text-[10px] uppercase leading-[1.1] tracking-[-0.03em] transition-colors sm:px-4 sm:py-3 sm:text-[12px] lg:px-5 ${
-                    isActive
-                      ? "bg-[#006ff7] text-white"
-                      : "text-white/55 hover:text-white/85"
+                  className={`flex h-9 items-center whitespace-nowrap rounded-full px-2.5 font-mono text-[10px] uppercase leading-[1.1] tracking-[0.03em] text-white transition-colors sm:h-11 sm:px-4 sm:text-[12px] lg:h-[50px] lg:px-6 lg:text-[14px] ${
+                    isActive ? "bg-[#006ff7]" : "hover:opacity-75"
                   }`}
                 >
                   {section.label}
@@ -97,24 +96,15 @@ export function CaseStudyNav() {
           type="button"
           onClick={goTop}
           aria-label="Back to top"
-          className="ml-auto flex size-9 shrink-0 items-center justify-center rounded-full bg-white text-[#1e1e1e] transition-opacity hover:opacity-85 sm:size-11 lg:size-12"
+          className="flex h-9 w-12 shrink-0 items-center justify-center rounded-full border-[0.5px] border-[#eee] bg-white transition-opacity hover:opacity-85 sm:h-11 sm:w-[60px] lg:h-[50px] lg:w-[72px]"
         >
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 18 18"
-            fill="none"
-            aria-hidden
-            className="sm:h-[18px] sm:w-[18px]"
-          >
-            <path
-              d="M9 14.25V3.75M9 3.75L4.5 8.25M9 3.75L13.5 8.25"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
+          <img
+            src="/hero/arrow-upward-alt.svg"
+            alt=""
+            width={24}
+            height={24}
+            className="size-5 lg:size-6"
+          />
         </button>
       </nav>
     </div>

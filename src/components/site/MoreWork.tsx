@@ -170,7 +170,9 @@ function WorkCard({
       <div
         className={
           (mobileCompact
-            ? "relative aspect-[4/5] overflow-hidden rounded-[16px] md:rounded-[24px]"
+            ? "relative aspect-[4/5] overflow-hidden rounded-[16px] md:rounded-[24px]" +
+              // Two-up (related case, Figma 3674:4551): both media 540px tall, not 4:5 of the wide card.
+              (twoUp ? " md:aspect-auto md:h-[540px]" : "")
             : "relative aspect-[4/5] overflow-hidden rounded-[16px] sm:h-[540px] sm:aspect-auto md:rounded-[24px]") +
           (c.slug === "spilnews"
             ? " bg-[#93ff61]"
