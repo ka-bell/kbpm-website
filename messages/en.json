@@ -103,9 +103,35 @@
       }
     }
   },
-  "WhyKbpm": {
-    "eyebrow": "Experience and personality",
-    "headline": "Direct & bold. Warm, but never soft on the truth."
+  "DigitalTrusties": {
+    "eyebrow": "About us",
+    "headline": "Your digital trusties.",
+    "subline": "Looking for: an idea that’s bigger than your team.",
+    "cta": "Let’s talk",
+    "name": "Karissa & Alex",
+    "subName": "Founders · Amsterdam",
+    "photoAlt": "Karissa and Alex at work",
+    "answers": {
+      "experience": {
+        "label": "Experience",
+        "answer": "30+ years of digital products between us. We’ve seen most of it before."
+      },
+      "howWeWork": {
+        "label": "How we work",
+        "answer": "You always talk to us. Even when we scale up with extra builders."
+      },
+      "greenFlag": {
+        "label": "Our green flag",
+        "answer": "We build with AI. But what goes live has our name on it."
+      }
+    },
+    "tags": {
+      "platforms": "Platforms",
+      "ai": "AI",
+      "media": "Media",
+      "agencies": "Agencies"
+    },
+    "tagsAria": "What we work on"
   },
   "FinalCta": {
     "headline": "Be the next valuable scale-up. Let’s work together",

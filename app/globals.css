@@ -554,6 +554,280 @@
   display: block;
 }
 
+/* ─────────────────────────────────────────────────────────────
+   Homepage "Je digital trusties." — DigitalTrusties.tsx
+   Desktop Figma 3859:4719 · mobile 3859:4784.
+   Sizes inside the card are container units so desktop (480px card)
+   and mobile (335px card) are the same design scaled — one markup.
+   Radii live here (not rounded-* classes) to escape the global
+   rounded-* flattener above.
+   ───────────────────────────────────────────────────────────── */
+.dt {
+  overflow: clip; /* rotation, shadow and the tile never widen the page */
+  --dt-rot: 2deg; /* Figma mobile: card −2° (Figma's sign) = clockwise */
+}
+
+/* Tile anchor: mobile top-right, desktop between copy and card. */
+.dt-tile-anchor {
+  left: calc(100% - 69px);
+}
+@media (min-width: 768px) {
+  .dt-tile-anchor {
+    left: calc(100% - 22%);
+  }
+}
+@media (min-width: 1024px) {
+  .dt {
+    --dt-rot: 3deg;
+  }
+  .dt-tile-anchor {
+    left: min(calc(100% - 780px), calc(50% - 60px));
+  }
+}
+.dt-tile {
+  cursor: default;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.35));
+}
+
+/* Card column is the size container for the card chrome. */
+.dt-card-col {
+  container-type: inline-size;
+}
+.dt-pin {
+  transform: rotate(calc(var(--dt-rot) * (1 - var(--dt-p, 0) * 0.5)));
+}
+.dt-drag {
+  will-change: transform;
+}
+.dt-tilt {
+  transform: perspective(1000px) rotateX(var(--dt-rx, 0deg)) rotateY(var(--dt-ry, 0deg));
+  transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.dt-card {
+  position: relative;
+  background: #fff;
+  color: #1e1e1e;
+  padding: 2.5cqw; /* 12 / 480 */
+  border-radius: 8.333cqw; /* 40 */
+  box-shadow: 0 6.25cqw 12.5cqw rgba(0, 0, 0, 0.18);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+.dt-card.is-dragging {
+  cursor: grabbing;
+}
+.dt-shine {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--dt-mx, 50%) var(--dt-my, 50%),
+    rgba(255, 255, 255, 0.08),
+    transparent 55%
+  );
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+.dt-card.is-hover .dt-shine {
+  opacity: 1;
+}
+
+/* Inner area — its own container, so content sizes key off 456px. */
+.dt-window {
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: 5.833cqw; /* 28 / 480 */
+}
+.dt-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2.632cqw; /* 12 / 456 */
+  will-change: transform;
+}
+.dt-photo {
+  position: relative;
+  aspect-ratio: 456 / 520;
+  overflow: hidden;
+  border-radius: 6.14cqw; /* 28 */
+}
+.dt-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.dt-photo-fade {
+  position: absolute;
+  inset: 50% 0 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.75));
+}
+.dt-name {
+  position: absolute;
+  left: 4.386cqw; /* 20 */
+  bottom: 5cqw;
+  display: flex;
+  flex-direction: column;
+  gap: 1.316cqw; /* 6 */
+  color: #fff;
+}
+.dt-name-title {
+  font-size: 7.895cqw; /* 36 */
+  font-weight: 500;
+  line-height: normal;
+}
+.dt-name-sub {
+  font-size: max(11px, 3.289cqw); /* 15 */
+  opacity: 0.9;
+}
+.dt-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2.193cqw; /* 10 */
+  padding: 4.825cqw 5.263cqw; /* 22 / 24 */
+  border-radius: 6.14cqw;
+}
+.dt-block--blue {
+  background: #006ff7;
+  color: #fff;
+}
+.dt-block--black {
+  background: #1e1e1e;
+  color: #fff;
+}
+.dt-block--grey {
+  background: #f5f5f5;
+  color: #1e1e1e;
+}
+.dt-label {
+  position: relative;
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: max(10px, 2.632cqw); /* 12 */
+  text-transform: uppercase;
+  line-height: normal;
+}
+/* Label text at 70% via colour (not opacity) so the green-flag underline stays full lime. */
+.dt-block .dt-label {
+  color: color-mix(in srgb, currentColor 70%, transparent);
+}
+.dt-answer {
+  font-size: 4.825cqw; /* 22 */
+  font-weight: 500;
+  line-height: 1.25;
+}
+.dt-flag::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 3px;
+  background: #c9ff6e;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 400ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.dt-flag.is-drawn::after {
+  transform: scaleX(1);
+}
+.dt-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.754cqw; /* 8 */
+  padding: 0 1.754cqw 1.754cqw;
+}
+.dt-tag {
+  padding: 1.754cqw 3.07cqw; /* 8 / 14 */
+  border-radius: 999px;
+  background: #c7b0fe;
+  color: #1e1e1e;
+  font-family: var(--font-mono);
+  font-size: max(10px, 2.632cqw);
+  text-transform: uppercase;
+  line-height: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dt-flag::after {
+    transform: scaleX(1);
+    transition: none;
+  }
+  .dt-tilt {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Desktop pin: section scrolls 120vh while the stage stays put. */
+  @media (min-width: 1024px) {
+    .dt {
+      height: calc(100svh + 120vh);
+    }
+    .dt-stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+    }
+    .dt-window {
+      height: min(736px, calc(100svh - 200px));
+    }
+  }
+
+  /* Entrance — card lands, copy follows, then the card's insides. */
+  .dt-enter {
+    opacity: 0;
+    transform: translate3d(0, 80px, 0) rotate(5deg); /* + resting 3° = 8° */
+    transition:
+      transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 450ms ease;
+  }
+  .dt-copy > * {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+    transition:
+      opacity 500ms ease,
+      transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .dt-name {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+    transition:
+      opacity 200ms ease 700ms,
+      transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1) 700ms;
+  }
+  .dt-block {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+    transition:
+      opacity 400ms ease calc(900ms + var(--i) * 90ms),
+      transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(900ms + var(--i) * 90ms);
+  }
+  .dt-tag {
+    opacity: 0;
+    transform: scale(0.9);
+    transition:
+      opacity 250ms ease calc(1200ms + var(--i) * 40ms),
+      transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(1200ms + var(--i) * 40ms);
+  }
+  .dt[data-in] .dt-enter,
+  .dt[data-in] .dt-copy > *,
+  .dt[data-in] .dt-name,
+  .dt[data-in] .dt-block,
+  .dt[data-in] .dt-tag {
+    opacity: 1;
+    transform: none;
+  }
+  .dt[data-in] .dt-copy > :nth-child(1) { transition-delay: 150ms; }
+  .dt[data-in] .dt-copy > :nth-child(2) { transition-delay: 230ms; }
+  .dt[data-in] .dt-copy > :nth-child(3) { transition-delay: 310ms; }
+  .dt[data-in] .dt-copy > :nth-child(4) { transition-delay: 390ms; }
+}
+
 .wire-image {
   position: relative;
   overflow: hidden;

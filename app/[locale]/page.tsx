@@ -7,7 +7,7 @@ import { ServicePaths } from "@/components/site/ServicePaths";
 import { FeaturedCase } from "@/components/site/FeaturedCase";
 import { MoreWork } from "@/components/site/MoreWork";
 import { TrustedBy } from "@/components/site/TrustedBy";
-import { WhyKbpm } from "@/components/site/WhyKbpm";
+import { DigitalTrusties } from "@/components/site/DigitalTrusties";
 import { FinalCta } from "@/components/site/FinalCta";
 import { routing } from "@/i18n/routing";
 
@@ -51,9 +51,9 @@ export default async function HomePage({ params }: Props) {
       <ProofStrip />
       <TrustedBy />
       <ServicePaths />
-      <FeaturedCase />
       <MoreWork layout="scroll" />
-      <WhyKbpm />
+      <DigitalTrusties />
+      <FeaturedCase />
       <FinalCta />
     </>
   );

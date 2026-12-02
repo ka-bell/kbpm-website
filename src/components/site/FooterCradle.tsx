@@ -4,7 +4,6 @@ import {
   Bodies,
   Body,
   Composite,
-  Constraint,
   Engine,
   Mouse,
   MouseConstraint,
@@ -16,6 +15,7 @@ import {
   type Runner as MatterRunner,
 } from "matter-js";
 import { useEffect, useRef } from "react";
+import { createPendulumBob, stripMouseWheel, syncPendulumBob } from "./pendulum";
 
 /** Desktop Newton's cradle — full brand set. */
 const DESKTOP_CRADLE_TILES = [1, 2, 3, 4, 5, 6, 7] as const;
@@ -89,16 +89,12 @@ function FooterNewtonsCradle() {
         const line = lineRefs.current[i];
         const constraint = constraints[i];
         if (!body || !bob || !line || !constraint) continue;
-
-        const size = (body.circleRadius ?? 40) * 2;
-        bob.style.width = `${size}px`;
-        bob.style.height = `${size}px`;
-        bob.style.transform = `translate3d(${body.position.x - size / 2}px, ${body.position.y - size / 2}px, 0)`;
-
-        line.setAttribute("x1", String(constraint.pointA.x));
-        line.setAttribute("y1", String(constraint.pointA.y));
-        line.setAttribute("x2", String(body.position.x));
-        line.setAttribute("y2", String(body.position.y));
+        syncPendulumBob(
+          { body, constraint },
+          bob,
+          line,
+          (body.circleRadius ?? 40) * 2,
+        );
       }
       raf = requestAnimationFrame(syncDom);
     };
@@ -179,23 +175,13 @@ function FooterNewtonsCradle() {
       const composite = Composite.create({ label: "FooterNewtonsCradle" });
 
       for (let i = 0; i < count; i++) {
-        const cx = xx + i * separation;
-        const circle = Bodies.circle(cx, yy + length, size, {
-          inertia: Infinity,
-          restitution: 1,
-          friction: 0,
-          frictionAir: 0.0001,
-          slop: size * 0.02,
+        const { body, constraint } = createPendulumBob(composite, {
+          anchor: { x: xx + i * separation, y: yy },
+          length,
+          radius: size,
           label: `tile-${tiles[i]}`,
         });
-        const constraint = Constraint.create({
-          pointA: { x: cx, y: yy },
-          bodyB: circle,
-          stiffness: 1,
-          length,
-        });
-        Composite.add(composite, [circle, constraint]);
-        bodies.push(circle);
+        bodies.push(body);
         constraints.push(constraint);
       }
 
@@ -205,14 +191,7 @@ function FooterNewtonsCradle() {
       let mouseConstraint: MatterMouseConstraint | null = null;
       if (interactive) {
         const mouse = Mouse.create(root);
-        // Matter Mouse types omit mousewheel; cast to drop scroll hijacking.
-        const mouseWheel = (
-          mouse as unknown as { mousewheel?: EventListener }
-        ).mousewheel;
-        if (mouseWheel) {
-          mouse.element.removeEventListener("mousewheel", mouseWheel);
-          mouse.element.removeEventListener("DOMMouseScroll", mouseWheel);
-        }
+        stripMouseWheel(mouse);
         mouseConstraint = MouseConstraint.create(engine, {
           mouse,
           constraint: {

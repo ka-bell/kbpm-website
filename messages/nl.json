@@ -103,9 +103,35 @@
       }
     }
   },
-  "WhyKbpm": {
-    "eyebrow": "Experience and personality",
-    "headline": "Direct & bold. Warm, maar nooit soft on the truth."
+  "DigitalTrusties": {
+    "eyebrow": "Over ons",
+    "headline": "Je digital trusties.",
+    "subline": "Op zoek naar: een idee dat groter is dan je team.",
+    "cta": "Laten we praten",
+    "name": "Karissa & Alex",
+    "subName": "Founders · Amsterdam",
+    "photoAlt": "Karissa en Alex aan het werk",
+    "answers": {
+      "experience": {
+        "label": "Ervaring",
+        "answer": "Ruim 30 jaar samen in digitale producten. We hebben het meeste al eens gezien."
+      },
+      "howWeWork": {
+        "label": "Werkwijze",
+        "answer": "Je praat altijd met ons. Ook als we opschalen met extra bouwers."
+      },
+      "greenFlag": {
+        "label": "Onze green flag",
+        "answer": "We bouwen met AI. Maar wat live gaat, staat op onze naam."
+      }
+    },
+    "tags": {
+      "platforms": "Platforms",
+      "ai": "AI",
+      "media": "Media",
+      "agencies": "Bureaus"
+    },
+    "tagsAria": "Waar we aan werken"
   },
   "FinalCta": {
     "headline": "Wees de volgende valuable scale-up. Laten we samenwerken",

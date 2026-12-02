@@ -70,7 +70,7 @@ export function ServicePaths() {
   const t = useTranslations("ServicePaths");
 
   return (
-    <section className="kbpm-hi-fi bg-[#f5f5f5] pb-10 pt-10 md:pb-12 md:pt-20 lg:pb-16 lg:pt-[80px]">
+    <section className="kbpm-hi-fi bg-white pb-10 pt-10 md:pb-12 md:pt-20 lg:pb-16 lg:pt-[80px]">
       <div className="mx-auto max-w-[1440px] px-5 md:px-10 lg:px-20">
         <Reveal>
           <div className="flex max-w-[720px] flex-col gap-4 md:gap-8">

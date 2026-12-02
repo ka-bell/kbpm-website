@@ -21,7 +21,7 @@ export function FeaturedCase() {
 
   return (
     /* Figma 3626:4468 — frame 1440 with 80px inset → 1280 content (not 1440 content). */
-    <section className="kbpm-hi-fi bg-white pb-5 pt-10 md:py-20 lg:py-[80px]">
+    <section className="kbpm-hi-fi bg-[#f5f5f5] pb-5 pt-10 md:py-20 lg:py-[80px]">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-6 px-5 md:gap-12 md:px-10 lg:px-20">
         <Reveal>
           <div className="flex flex-wrap items-end justify-between gap-6">

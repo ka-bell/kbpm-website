@@ -63,7 +63,7 @@ export function TrustedBy() {
   const loop = [...LOGOS, ...LOGOS];
 
   return (
-    <section className="kbpm-hi-fi bg-white pb-10 pt-4 md:pb-20 md:pt-8 lg:pb-[80px] lg:pt-10">
+    <section className="kbpm-hi-fi bg-[#f5f5f5] pb-10 pt-4 md:pb-20 md:pt-8 lg:pb-[80px] lg:pt-10">
       <div className="mx-auto flex max-w-[1440px] flex-col gap-6 px-5 md:gap-12 md:px-10 lg:px-20">
         <Reveal>
           <div className="flex flex-col gap-4 md:gap-8">
