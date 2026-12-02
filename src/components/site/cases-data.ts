@@ -174,19 +174,22 @@ export const cases: CaseStudy[] = [
     // Media order matches Figma 3752:402 — hero collage is separate via heroImage.
     screens: [
       {
-        src: "/work/mix-interiors/primary.jpg",
-        caption: "Product — visual discovery on laptop",
+        src: "/work/mix-interiors/primary.mp4",
+        caption: "Product — discovering products in an image",
         ratio: "aspect-[1296/700]",
+        kind: "video",
       },
       {
-        src: "/work/mix-interiors/grid-full.jpg",
+        src: "/work/mix-interiors/grid-full.mp4",
         caption: "Editorial — Mix article on tablet",
         ratio: "aspect-[1296/700]",
+        kind: "video",
       },
       {
-        src: "/work/mix-interiors/grid-a.jpg",
+        src: "/work/mix-interiors/grid-a.mp4",
         caption: "Brand — MIX mark",
         ratio: "aspect-[636/700]",
+        kind: "video",
       },
       {
         src: "/work/mix-interiors/grid-b.jpg",
@@ -194,9 +197,10 @@ export const cases: CaseStudy[] = [
         ratio: "aspect-[636/700]",
       },
       {
-        src: "/work/mix-interiors/stack-a.jpg",
+        src: "/work/mix-interiors/stack-a.mp4",
         caption: "Matching — possible products from the image",
         ratio: "aspect-[1296/700]",
+        kind: "video",
       },
       {
         src: "/work/mix-interiors/stack-b.jpg",
