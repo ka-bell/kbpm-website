@@ -31,6 +31,16 @@ function useTypewriter(phrases: readonly string[]) {
     "holding",
   );
 
+  // Language switch: start over on the new first phrase instead of
+  // typing on from a phrase in the old language.
+  const [prevPhrases, setPrevPhrases] = useState(phrases);
+  if (prevPhrases !== phrases) {
+    setPrevPhrases(phrases);
+    setText(phrases[0]);
+    setPhraseIndex(0);
+    setMode("holding");
+  }
+
   useEffect(() => {
     if (reducedMotion) {
       setText(phrases[0]);
