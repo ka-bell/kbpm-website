@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef } from "react";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { FinalCta } from "@/components/site/FinalCta";
 import { ImagePlaceholder } from "@/components/site/ImagePlaceholder";
 import {
@@ -356,6 +356,8 @@ function SectionEyebrow({ mark, label }: { mark: string; label: string }) {
  */
 export function WorkCasePage({ c: raw }: { c: CaseStudy }) {
   const locale = useLocale();
+  const tw = useTranslations("Work");
+  const tc = useTranslations("Common");
   const c = useMemo(() => localizeCaseMeta(raw, locale), [raw, locale]);
   const detailCards = getCaseDetailCards(c);
   const mark = brandMark(c.client);
@@ -486,12 +488,12 @@ export function WorkCasePage({ c: raw }: { c: CaseStudy }) {
             delay={80}
             className="grid w-full max-w-[514px] grid-cols-1 gap-x-5 gap-y-6 sm:grid-cols-2 sm:gap-y-8 lg:grid-cols-4 lg:pt-10"
           >
-            <MetaCol label="Client" value={c.client} />
-            <MetaCol label="Year" value={c.year} />
-            <MetaCol label="Service" value={c.service} />
+            <MetaCol label={tw("metaClient")} value={c.client} />
+            <MetaCol label={tw("metaYear")} value={c.year} />
+            <MetaCol label={tw("metaService")} value={c.service} />
             <div className="flex min-w-0 flex-col gap-2">
               <p className="font-mono text-[14px] font-medium uppercase leading-[1.35] tracking-[-0.02em] text-[#6b6b6b]">
-                Stack
+                {tw("metaStack")}
               </p>
               <ul className="flex flex-col gap-[5px] text-[16px] leading-[1.35] tracking-[-0.02em] text-[#1e1e1e]">
                 {stack.slice(0, 4).map((item) => (
@@ -502,6 +504,33 @@ export function WorkCasePage({ c: raw }: { c: CaseStudy }) {
           </Reveal>
         </div>
       </section>
+
+      {/* Headline results — first thing after the case intro, before the story */}
+      {c.headlineResults.length > 0 ? (
+        <section className="mx-auto max-w-[1440px] px-6 pb-10 md:px-10 md:pb-14 lg:px-20">
+          <Reveal>
+            <ul className="grid grid-cols-2 gap-x-5 gap-y-8 border-t border-[#1e1e1e]/15 pt-8 md:flex md:gap-16 md:pt-10">
+              {c.headlineResults.slice(0, 3).map((result, i) => (
+                <li key={`${result.value}-${i}`} className="flex flex-col gap-2">
+                  <p
+                    className="font-display font-medium text-[#1e1e1e]"
+                    style={{
+                      fontSize: "clamp(2.5rem, 5vw, 3.5rem)",
+                      lineHeight: 1.2,
+                      letterSpacing: "-0.02em",
+                    }}
+                  >
+                    {result.value}
+                  </p>
+                  <p className="text-[16px] leading-[1.35] tracking-[-0.02em] text-[#6b6b6b]">
+                    {result.label}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </section>
+      ) : null}
 
       {/* Lede — Figma 10856:7028 */}
       <section className="mx-auto max-w-[1440px] px-6 pb-10 pt-2 md:px-10 lg:px-20 md:pb-14 md:pt-0">
@@ -530,7 +559,7 @@ export function WorkCasePage({ c: raw }: { c: CaseStudy }) {
       >
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between lg:gap-12">
           <Reveal className="max-w-[518px] shrink-0 lg:sticky lg:top-28">
-            <SectionEyebrow mark="01" label="Problem" />
+            <SectionEyebrow mark="01" label={tw("navProblem")} />
             <h2
               className="mt-8 font-display font-medium tracking-[-0.03em] text-[#1e1e1e]"
               style={{ fontSize: "clamp(2rem, 4vw, 3rem)", lineHeight: 1.2 }}
@@ -595,7 +624,7 @@ export function WorkCasePage({ c: raw }: { c: CaseStudy }) {
       >
         <div className="flex flex-col gap-10 md:gap-[49px]">
           <Reveal className="flex max-w-[604px] flex-col gap-8">
-            <SectionEyebrow mark="02" label="Build" />
+            <SectionEyebrow mark="02" label={tw("sectionBuild")} />
             <div className="flex flex-col gap-8">
               <h2
                 className="font-display font-medium tracking-[-0.03em] text-[#1e1e1e]"
@@ -684,7 +713,7 @@ export function WorkCasePage({ c: raw }: { c: CaseStudy }) {
           <div className="max-w-[604px]">
             <div className="flex items-center gap-4 font-mono text-[14px] uppercase leading-[1.1] tracking-[0.05em]">
               <span>03</span>
-              <span>Result</span>
+              <span>{tw("navResult")}</span>
             </div>
             <h2
               className="mt-8 font-display font-medium tracking-[-0.03em]"
@@ -781,13 +810,13 @@ export function WorkCasePage({ c: raw }: { c: CaseStudy }) {
 
       {/* Related cases — Figma 10613:52831 */}
       <MoreWork
-        eyebrow="Related case"
+        eyebrow={tw("relatedCase")}
         eyebrowMark={4}
         title={null}
         showAllLink={false}
         cards={relatedCards}
         bg="bg-white"
-        ctaLabel="Read more"
+        ctaLabel={tc("readMore")}
       />
 
       <FinalCta />

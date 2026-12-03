@@ -2,13 +2,14 @@
 
 import { useLenis } from "lenis/react";
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 
 /** Figma 10629:31532 — Overview / Problem / Approach / Result + back-to-top */
 const SECTIONS = [
-  { id: "overview", label: "Overview" },
-  { id: "problem", label: "Problem" },
-  { id: "build", label: "Approach" },
-  { id: "results", label: "Result" },
+  { id: "overview", label: "navOverview" },
+  { id: "problem", label: "navProblem" },
+  { id: "build", label: "navApproach" },
+  { id: "results", label: "navResult" },
 ] as const;
 
 type SectionId = (typeof SECTIONS)[number]["id"];
@@ -18,6 +19,7 @@ type SectionId = (typeof SECTIONS)[number]["id"];
  * Desktop Figma 10629:31532 (641×90); mobile scales the same layout.
  */
 export function CaseStudyNav() {
+  const t = useTranslations("Work");
   const lenis = useLenis();
   const [active, setActive] = useState<SectionId>(SECTIONS[0].id);
 
@@ -69,7 +71,7 @@ export function CaseStudyNav() {
     <div className="kbpm-hi-fi pointer-events-none fixed inset-x-0 bottom-0 z-50 flex justify-center px-3 pb-3 sm:px-6 sm:pb-5 lg:pb-6">
       {/* Figma 3674:4564 — hugs its buttons: 30/20 padding, 15 gap, 50px buttons */}
       <nav
-        aria-label="Case sections"
+        aria-label={t("navSections")}
         className="pointer-events-auto flex h-[56px] max-w-full items-center gap-1 rounded-full bg-black/25 px-1.5 backdrop-blur-[5px] sm:h-[72px] sm:gap-2 sm:px-4 lg:h-[90px] lg:gap-[15px] lg:px-[30px]"
       >
         <ul className="flex min-w-0 items-center gap-0.5 overflow-x-auto sm:gap-1 lg:gap-[15px]">
@@ -85,7 +87,7 @@ export function CaseStudyNav() {
                     isActive ? "bg-[#006ff7]" : "hover:opacity-75"
                   }`}
                 >
-                  {section.label}
+                  {t(section.label)}
                 </button>
               </li>
             );
@@ -95,7 +97,7 @@ export function CaseStudyNav() {
         <button
           type="button"
           onClick={goTop}
-          aria-label="Back to top"
+          aria-label={t("navTop")}
           className="flex h-9 w-12 shrink-0 items-center justify-center rounded-full border-[0.5px] border-[#eee] bg-white transition-opacity hover:opacity-85 sm:h-11 sm:w-[60px] lg:h-[50px] lg:w-[72px]"
         >
           <img

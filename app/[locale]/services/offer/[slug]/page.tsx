@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { getServiceDetail } from "@/components/site/service-details";
 import { ServiceOfferPage } from "@/views/ServiceOfferPage";
 import { localizeServiceOffer } from "@/i18n/localize";
-import { localeAlternates, resolveLocale } from "@/i18n/page-meta";
+import { localeAlternates, openGraphFor, resolveLocale } from "@/i18n/page-meta";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbLd, serviceLd } from "@/lib/structured-data";
 
 type Props = {
   params: Promise<{ locale: string; slug: string }>;
@@ -18,11 +20,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: offer.name,
     description: offer.subhead,
-    openGraph: {
-      title: `${offer.name} — kbell + postman`,
-      description: offer.subhead,
-    },
-    alternates: localeAlternates(`/services/offer/${offer.slug}`),
+    openGraph: openGraphFor(
+      locale,
+      `/services/offer/${offer.slug}`,
+      `${offer.name} — KB+PM`,
+      offer.subhead,
+    ),
+    alternates: localeAlternates(`/services/offer/${offer.slug}`, locale),
   };
 }
 
@@ -32,5 +36,27 @@ export default async function Page({ params }: Props) {
   setRequestLocale(resolved);
   const offer = getServiceDetail(slug);
   if (!offer) notFound();
-  return <ServiceOfferPage offer={offer} />;
+  const local = localizeServiceOffer(offer, resolved);
+  const tc = await getTranslations({ locale: resolved, namespace: "Common" });
+  const path = `/services/offer/${offer.slug}`;
+  return (
+    <>
+      <JsonLd
+        data={[
+          serviceLd({
+            locale: resolved,
+            path,
+            name: local.name,
+            description: local.subhead,
+          }),
+          breadcrumbLd(resolved, [
+            { name: tc("home"), path: "/" },
+            { name: tc("allServices"), path: "/services" },
+            { name: local.name, path },
+          ]),
+        ]}
+      />
+      <ServiceOfferPage offer={offer} />
+    </>
+  );
 }

@@ -10,6 +10,7 @@ import { TrustedBy } from "@/components/site/TrustedBy";
 import { DigitalTrusties } from "@/components/site/DigitalTrusties";
 import { FinalCta } from "@/components/site/FinalCta";
 import { routing } from "@/i18n/routing";
+import { localeAlternates, openGraphFor } from "@/i18n/page-meta";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -23,20 +24,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Meta" });
   return {
-    title: t("homeTitle"),
+    title: { absolute: t("homeTitle") },
     description: t("homeDescription"),
-    openGraph: {
-      title: t("ogTitle"),
-      description: t("ogDescription"),
-    },
-    alternates: {
-      canonical: locale === "nl" ? "/nl" : "/",
-      languages: {
-        en: "/",
-        nl: "/nl",
-        "x-default": "/",
-      },
-    },
+    openGraph: openGraphFor(locale, "/", t("ogTitle"), t("ogDescription")),
+    alternates: localeAlternates("/", locale),
   };
 }
 

@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 8080",
+    "prebuild": "node scripts/check-placeholders.mjs",
     "build": "next build",
     "start": "next start -p 3000",
     "lint": "eslint ."

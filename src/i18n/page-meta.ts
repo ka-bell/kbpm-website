@@ -2,16 +2,39 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { routing, type AppLocale } from "./routing";
 
-/** Locale-aware alternates for a path without locale prefix (e.g. `/about`). */
-export function localeAlternates(path: string) {
+/** Open Graph locale code for a site locale. */
+export function ogLocale(locale: string) {
+  return locale === "nl" ? "nl_NL" : "en_US";
+}
+
+/**
+ * hreflang alternates + self-referencing canonical for a path without locale
+ * prefix (e.g. `/about`). EN has no prefix; NL lives under `/nl`.
+ */
+export function localeAlternates(path: string, locale: string) {
   const normalized = path === "/" ? "" : path.startsWith("/") ? path : `/${path}`;
+  const en = normalized || "/";
+  const nl = `/nl${normalized}`;
   return {
-    canonical: normalized || "/",
-    languages: {
-      en: normalized || "/",
-      nl: `/nl${normalized || ""}`,
-      "x-default": normalized || "/",
-    } as Record<string, string>,
+    canonical: locale === "nl" ? nl : en,
+    languages: { en, nl, "x-default": en } as Record<string, string>,
+  };
+}
+
+/** Open Graph block that keeps og:locale and og:url on every page. */
+export function openGraphFor(
+  locale: string,
+  path: string,
+  title: string,
+  description: string,
+) {
+  return {
+    title,
+    description,
+    url: localeAlternates(path, locale).canonical,
+    locale: ogLocale(locale),
+    alternateLocale: [ogLocale(locale === "nl" ? "en" : "nl")],
+    type: "website" as const,
   };
 }
 
@@ -27,11 +50,8 @@ export async function pageMetadata({
   return {
     title: t("title"),
     description: t("description"),
-    openGraph: {
-      title: t("ogTitle"),
-      description: t("ogDescription"),
-    },
-    alternates: localeAlternates(path),
+    openGraph: openGraphFor(locale, path, t("ogTitle"), t("ogDescription")),
+    alternates: localeAlternates(path, locale),
   };
 }
 

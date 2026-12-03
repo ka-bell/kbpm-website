@@ -1,7 +1,7 @@
 "use client";
 
 import { Link } from "@/components/Link";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef } from "react";
 import { localizeCaseMeta } from "@/i18n/localize";
 import { Reveal } from "./Reveal";
@@ -84,8 +84,6 @@ const DEFAULT_CARDS: WorkCardConfig[] = portfolioSlugs.map((slug, i) => ({
 /** Homepage Recent work — three cards (mobile stack + desktop row) */
 const HOMEPAGE_SCROLL_LIMIT = 3;
 
-const MOBILE_SCROLL_DESCRIPTION =
-  "KBPM brings together strategy, design, and engineering in a single, AI-enhanced methodology. Track progress through each phase, identify key product priorities, and understand what truly matters — all in one workflow.";
 
 /** Overview / section cards — prefer case hero stills (not video). */
 export const CASE_IMAGES: Record<string, string> = {
@@ -154,6 +152,7 @@ function WorkCard({
   /** Mobile Figma blog-card density (16px radius, 24px title) */
   mobileCompact?: boolean;
 }) {
+  const tw = useTranslations("Work");
   const c = card.case;
   const industry = c.industry.split("/")[0]?.trim() ?? c.industry;
   const kindTone = twoUp ? "lime" : card.kindTone;
@@ -204,7 +203,7 @@ function WorkCard({
         <div className="flex flex-col gap-2">
           <div className="flex flex-wrap items-center gap-3.5">
             <Tag variant={kindTone === "blue" ? "blue" : "lime"}>
-              {card.kind}
+              {card.kind === "case study" ? tw("caseStudy") : card.kind}
             </Tag>
             {meta ? (
               <>
@@ -257,18 +256,23 @@ function WorkCard({
  * `layout="scroll"` = horizontal L→R strip on md+; mobile stack Figma 3674:2807.
  */
 export function MoreWork({
-  eyebrow = "Selected work",
+  eyebrow,
   eyebrowMark = 5,
-  title = "Recent work.",
+  title: titleProp,
   showAllLink = true,
   hideHeader = false,
   cards = DEFAULT_CARDS,
   bg = "bg-[#f5f5f5]",
   metaMode = "none",
-  ctaLabel = "View case",
+  ctaLabel: ctaLabelProp,
   layout = "grid",
 }: MoreWorkProps) {
   const locale = useLocale();
+  const tw = useTranslations("Work");
+  const tc = useTranslations("Common");
+  const eyebrowLabel = eyebrow ?? tw("selectedWork");
+  const title = titleProp === undefined ? tw("recentWork") : titleProp;
+  const ctaLabel = ctaLabelProp ?? tc("viewCase");
   const resolved = useMemo(() => resolveCards(cards, locale), [cards, locale]);
 
   if (resolved.length === 0) return null;
@@ -280,7 +284,7 @@ export function MoreWork({
     ? resolved.slice(0, HOMEPAGE_SCROLL_LIMIT)
     : resolved;
   const mobileCards = scrollCards;
-  const mobileCta = isScroll ? "Read more" : ctaLabel;
+  const mobileCta = isScroll ? tc("readMore") : ctaLabel;
 
   return (
     /* Figma 3626:4494 — frame 1440 / 80px inset → 1280 content */
@@ -307,7 +311,7 @@ export function MoreWork({
             {/* Mobile header — Figma 3674:2807 */}
             {isScroll ? (
               <div className="flex flex-col gap-4 md:hidden">
-                <SectionEyebrow label="Featured Engagement" mark={eyebrowMark} />
+                <SectionEyebrow label={tw("featuredEyebrow")} mark={eyebrowMark} />
                 <h2
                   className="font-display text-[#1e1e1e]"
                   style={{
@@ -317,11 +321,8 @@ export function MoreWork({
                     fontWeight: 500,
                   }}
                 >
-                  More things we&apos;ve built.
+                  {tw("moreTitle")}
                 </h2>
-                <p className="text-[16px] leading-[1.3] tracking-[-0.01em] text-[#666]">
-                  {MOBILE_SCROLL_DESCRIPTION}
-                </p>
               </div>
             ) : null}
 
@@ -332,7 +333,7 @@ export function MoreWork({
               }`}
             >
               <div className="flex max-w-[720px] flex-col gap-8">
-                <SectionEyebrow label={eyebrow} mark={eyebrowMark} />
+                <SectionEyebrow label={eyebrowLabel} mark={eyebrowMark} />
                 {title ? (
                   <h2
                     className="font-display text-[#1e1e1e]"

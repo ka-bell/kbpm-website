@@ -73,7 +73,9 @@ function StatCard({
     () => parseMetric(metric.value),
     [metric.value],
   );
-  const [display, setDisplay] = useState(() => formatCount(0, decimals));
+  // Real value in the server HTML (crawlers, AI search, no-JS); the count-up
+  // restarts from 0 only once the card scrolls into view.
+  const [display, setDisplay] = useState(() => formatCount(target, decimals));
   const [visible, setVisible] = useState(false);
   const played = useRef(false);
 

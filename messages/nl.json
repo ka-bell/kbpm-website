@@ -1,17 +1,17 @@
 {
   "Meta": {
-    "titleDefault": "kbell + postman — Digitaal productstudio, Amsterdam",
-    "titleTemplate": "%s — kbell + postman",
-    "description": "kbell + postman is een digitaal productstudio in Amsterdam. We bouwen digitale producten end-to-end — wanneer het idee groter is dan het team.",
-    "ogTitle": "kbell + postman — Digitaal productstudio, Amsterdam",
-    "ogDescription": "Validate, Build, Evolve en Support voor digitale producten — voor agencies, founders en productteams.",
-    "homeTitle": "kbell + postman — Digitaal productstudio, Amsterdam",
-    "homeDescription": "Digitaal productstudio in Amsterdam. Validate, build, evolve en support van complexe digitale producten — end-to-end."
+    "titleDefault": "KB+PM — Digitale productstudio in Amsterdam",
+    "titleTemplate": "%s — KB+PM, digitale productstudio in Amsterdam",
+    "description": "KB+PM bouwt digitale producten van idee tot livegang en houdt ze draaiende. Karissa en Alex, vanuit Amsterdam, voor Nederland en Europa.",
+    "ogTitle": "KB+PM — Digitale productstudio in Amsterdam",
+    "ogDescription": "Jij hebt het idee. Wij maken het waar: valideren, bouwen, doorontwikkelen en ondersteunen.",
+    "homeTitle": "KB+PM — Digitale productstudio in Amsterdam",
+    "homeDescription": "Karissa en Alex maken van jouw plannen een product dat mensen echt gebruiken. Digitale productstudio in Amsterdam, voor Nederland en Europa."
   },
   "Nav": {
     "services": "Services",
-    "work": "Work",
-    "about": "About",
+    "work": "Werk",
+    "about": "Over ons",
     "contact": "Contact",
     "startProject": "Laten we praten",
     "letsTalk": "Laten we praten",
@@ -26,31 +26,26 @@
     "services": "Services",
     "studio": "Studio",
     "elsewhere": "Elders",
-    "work": "Work",
-    "about": "About",
+    "work": "Werk",
+    "about": "Over ons",
     "playground": "Playground",
     "goToMarket": "Go-to-Market",
-    "euFirst": "EU-first infra",
+    "euFirst": "EU-hosting",
     "contact": "Contact",
-    "copyright": "© {year} kbell + postman B.V. — Digitaal productstudio, Amsterdam",
+    "copyright": "© {year} kbell + postman B.V. — Digitale productstudio, Amsterdam",
     "legal": "KvK 00000000 · End-to-end in-house gebouwd",
-    "playHint": "Je kunt de blokken verslepen en verplaatsen."
+    "playHint": "Je kunt de blokken verslepen en verplaatsen.",
+    "phoneDisplay": "06 48 40 34 36"
   },
   "Hero": {
-    "mobileLine1": "Designpartner",
-    "mobileLine2": "voor ambitieus design",
+    "eyebrow": "Digital trusties · Amsterdam",
     "desktopLine1": "Technologie moet voor mensen werken.",
-    "phrase1": "Niet bepalen wat er voor ons toe doet.",
-    "phrase2": "Niet iedereen hetzelfde laten klinken.",
-    "phrase3": "Niet de mens uit ons werk halen.",
-    "phrase4": "Niet onze creativiteit afvlakken."
+    "phrase1": "Wij zorgen dat het dat doet."
   },
   "IntroBand": {
-    "bodyBefore": "Alex en Karissa zijn jullie",
-    "trusties": "digital trusties",
-    "bodyAfter": " die digitale plannen omzetten in een product dat mensen echt gebruiken.",
     "startProject": "Laten we praten",
-    "seeWork": "Bekijk het werk"
+    "seeWork": "Bekijk het werk",
+    "body": "Karissa en Alex maken van jouw plannen een product dat mensen echt gebruiken. En je kunt ze altijd bellen."
   },
   "ProofStrip": {
     "ariaLabel": "Studio metrics",
@@ -65,8 +60,8 @@
   },
   "TrustedBy": {
     "eyebrow": "Onze klanten",
-    "headline": "Zij brachten het idee. Wij namen de verantwoordelijkheid.",
-    "caption": "Een paar van de founders, agencies en bedrijven die ons vertrouwden om het te laten werken — en werkend te houden.",
+    "headline": "Zij brengen het idee. Wij nemen de verantwoordelijkheid.",
+    "caption": "Deze founders, bureaus en bedrijven vertrouwen ons hun product toe. Wij laten het werken, en houden het werkend.",
     "clientsAria": "Klanten",
     "carouselAria": "Logo-carrousel positie"
   },
@@ -90,13 +85,13 @@
         "caseAlt": "Staatsloterij — Het Pad van 300"
       },
       "evolve": {
-        "situation": "Je product is live en moet meer kunnen.",
+        "situation": "Je product is live. Wij laten het meer doen.",
         "caseTag": "HopPlay · Wenen & Giethoorn",
         "caseAria": "Bekijk de case HopPlay, Wenen & Giethoorn",
         "caseAlt": "HopPlay — Wenen & Giethoorn"
       },
       "support": {
-        "situation": "Het staat live en moet blijven draaien.",
+        "situation": "Het staat live. Wij houden het draaiende.",
         "caseTag": "SpilNews · Mediahuis",
         "caseAria": "Bekijk de case SpilNews, Mediahuis",
         "caseAlt": "SpilNews — Mediahuis"
@@ -118,7 +113,7 @@
       },
       "howWeWork": {
         "label": "Werkwijze",
-        "answer": "Je praat altijd met ons. Ook als we opschalen met extra bouwers."
+        "answer": "Je belt altijd met ons. Ook als we opschalen met extra bouwers."
       },
       "greenFlag": {
         "label": "Onze green flag",
@@ -134,8 +129,8 @@
     "tagsAria": "Waar we aan werken"
   },
   "FinalCta": {
-    "headline": "Geen briefing nodig. Alleen je idee.",
-    "serviceHeadline": "Niet zeker welk model bij je project past?"
+    "headline": "Jij hebt het idee. Wij maken het waar.",
+    "serviceHeadline": "Vertel ons waar je staat. Dan kiezen we samen de volgende stap."
   },
   "LanguageSwitcher": {
     "label": "Taal wisselen",
@@ -162,73 +157,73 @@
   "MetaPages": {
     "about": {
       "path": "/about",
-      "title": "About",
-      "description": "Kbell & Postman is een senior studio in Amsterdam — strategy, design en code, zonder account layer.",
-      "ogTitle": "About — KB+PM",
-      "ogDescription": "Senior-led. Geen account layer."
+      "title": "Over ons",
+      "description": "Wij nemen de verantwoordelijkheid. Je werkt direct met Karissa en Alex, en wat live gaat staat op onze naam.",
+      "ogTitle": "Over ons — KB+PM",
+      "ogDescription": "Wij nemen de verantwoordelijkheid."
     },
     "contact": {
       "path": "/contact",
       "title": "Contact",
-      "description": "Vertel KBPM wat je bouwt. Start een product sprint, productioniseer een prototype, of praat over product support.",
-      "ogTitle": "Contact - kbell + postman",
-      "ogDescription": "Vertel ons wat je bouwt en waar het product vastzit."
+      "description": "Geen brief nodig. Bel Karissa of mail ons, dan kijken we samen hoe we je product verder helpen.",
+      "ogTitle": "Contact — KB+PM",
+      "ogDescription": "Geen brief nodig. Bel of mail ons."
     },
     "services": {
       "path": "/services",
-      "title": "Alle services",
-      "description": "Alle kbell + postman services binnen Validate, Build, Evolve en Support.",
-      "ogTitle": "Alle services — kbell + postman",
-      "ogDescription": "Werk met ons van begin tot eind — of schakel ons in voor precies wat je nodig hebt."
+      "title": "Diensten",
+      "description": "Wij helpen je product verder in elke fase: valideren, bouwen, doorontwikkelen en ondersteunen. Vanuit Amsterdam, voor Nederland en Europa.",
+      "ogTitle": "Diensten — KB+PM",
+      "ogDescription": "Wij helpen je product verder, in elke fase."
     },
     "work": {
       "path": "/work",
-      "title": "Work",
-      "description": "Een paar dingen die we hebben gebouwd. Geselecteerde cases van Kbell & Postman, digitaal productstudio in Amsterdam.",
-      "ogTitle": "Work — KB+PM",
-      "ogDescription": "Een paar dingen die we hebben gebouwd."
+      "title": "Werk",
+      "description": "Platforms, apps en AI-producten die we bouwden voor onder meer Staatsloterij, Mediahuis, HopPlay en Mix Interiors.",
+      "ogTitle": "Werk — KB+PM",
+      "ogDescription": "Producten die we bouwden en draaiende houden."
     },
     "playground": {
       "path": "/playground",
       "title": "Playground",
-      "description": "Gedachten die ons wakker houden — architectuur, infrastructuur, AI, en de odd rabbit hole.",
-      "ogTitle": "Playground — kbell + postman",
-      "ogDescription": "Gedachten die ons wakker houden."
+      "description": "Onze notities over architectuur, infrastructuur en AI. Wat we leren tijdens het bouwen, gedeeld.",
+      "ogTitle": "Playground — KB+PM",
+      "ogDescription": "Wat we leren tijdens het bouwen."
     },
     "goToMarket": {
       "path": "/go-to-market",
       "title": "Go-to-Market",
-      "description": "Maak je vibecoded app écht launch-ready — start met een €250 scan, of ga full Release Ready.",
-      "ogTitle": "Go-to-Market — kbell + postman",
-      "ogDescription": "Je vibecoded app lijkt klaar. Wij maken hem écht klaar om te lanceren."
+      "description": "Wij maken je vibecoded app klaar voor de launch. Start met een scan van €250 of laat ons de launch-blockers oplossen.",
+      "ogTitle": "Go-to-Market — KB+PM",
+      "ogDescription": "Wij maken je app echt klaar om te lanceren."
     },
     "europeanFirst": {
       "path": "/european-first-infrastructure",
-      "title": "European-first infrastructure",
-      "description": "Map, design en run producten op European-first infrastructure — start met een EU Stack Scan.",
-      "ogTitle": "European-first infrastructure — kbell + postman",
-      "ogDescription": "Bouw snel, houd je data veilig. Een praktische EU-first product stack."
+      "title": "EU-hosting",
+      "description": "Wil je je product en data in Europa hosten? Wij brengen je stack in kaart en zetten EU-hosting op, of migreren je bestaande setup.",
+      "ogTitle": "EU-hosting — KB+PM",
+      "ogDescription": "Je product en data in Europa, als je dat wilt."
     },
     "processPricing": {
       "path": "/process-pricing",
-      "title": "Process & Pricing",
-      "description": "Hoe we werken en wat het kost. Validate, Build en Evolve — met transparante ranges en geen scope creep.",
-      "ogTitle": "Process & Pricing — kbell + postman",
-      "ogDescription": "Validate, Build, Evolve — transparant process en ranges."
+      "title": "Werkwijze & prijzen",
+      "description": "Zo werken we en dit kost het. Heldere prijsranges voor valideren, bouwen en doorontwikkelen.",
+      "ogTitle": "Werkwijze & prijzen — KB+PM",
+      "ogDescription": "Zo werken we en dit kost het."
     },
     "team": {
       "path": "/team",
       "title": "Team",
-      "description": "De mensen achter kbell + postman. Een senior-led studio in Amsterdam — specialisten wanneer de brief dat vraagt.",
-      "ogTitle": "Team — kbell + postman",
-      "ogDescription": "Senior-led studio. Specialisten wanneer nodig."
+      "description": "Karissa en Alex runnen KB+PM. Senior, altijd direct bereikbaar, en met specialisten erbij als je project dat vraagt.",
+      "ogTitle": "Team — KB+PM",
+      "ogDescription": "Senior, en altijd direct bereikbaar."
     }
   },
   "About": {
     "eyebrow": "About",
-    "headlineLine1": "Senior-led.",
-    "headlineLine2": "Geen account layer.",
-    "intro": "Kbell & Postman is een klein, senior studio in Amsterdam. We brengen producten van idee naar productie — strategy, design en code — voor teams waarvan het idee hun in-house capaciteit is ontgroeid.",
+    "headlineLine1": "Wij nemen de",
+    "headlineLine2": "verantwoordelijkheid.",
+    "intro": "Je werkt direct met Karissa en Alex. Wat live gaat, staat op onze naam.",
     "stats": {
       "years": {
         "value": "30+",
@@ -240,17 +235,16 @@
       },
       "eu": {
         "value": "EU",
-        "label": "Infra, wanneer het ertoe doet"
+        "label": "EU-hosting, als je dat wilt"
       },
       "direct": {
         "value": "Direct",
-        "label": "Nooit een account layer"
+        "label": "Altijd met de founders"
       }
     },
-    "capabilitiesEyebrow": "Collaborate",
-    "capabilitiesHeadline": "What we actually do.",
-    "capabilitiesBody": "Vier disciplines in één studio. Specialisten haken aan wanneer de brief dat vraagt.",
-    "capabilitiesBodyScrub": "Scroll hier door: de capability-kaarten bewegen zijwaarts, daarna gaat de pagina verder.",
+    "capabilitiesEyebrow": "Samenwerken",
+    "capabilitiesHeadline": "Wat we doen.",
+    "capabilitiesBody": "Vier disciplines in één team. Specialisten haken aan wanneer het project dat vraagt.",
     "capabilities": {
       "product": {
         "title": "Product & Strategy",
@@ -298,23 +292,8 @@
         ]
       }
     },
-    "testimonialsHeadline": "Neem het niet alleen van ons aan",
+    "testimonialsHeadline": "Dit zeggen onze klanten.",
     "testimonials": {
-      "t1": {
-        "quote": "We kwamen bij Kbell & Postman met een vibe-coded prototype en een deadline. Zes weken later hadden we een productie-app, EU-hosted, met betalende klanten. Ze gedragen zich als co-founder, niet als vendor.",
-        "name": "Marijn de Vries",
-        "role": "Founder — Halden (fintech, Amsterdam)"
-      },
-      "t2": {
-        "quote": "Ze maakten van een vage productbrief iets dat ons team echt kon testen. Het werk voelde vanaf het eerste gesprek senior: heldere scope, kalme beslissingen, geen theater.",
-        "name": "Lotte Bakker",
-        "role": "Strategy Lead — Northern Studio"
-      },
-      "t3": {
-        "quote": "Het grootste verschil was momentum. We stopten met debatteren over abstracties en beoordeelden elke week een werkend product. Dat veranderde het hele klantgesprek.",
-        "name": "Samir El Idrissi",
-        "role": "Managing Partner — Atlas & Co."
-      },
       "t4": {
         "quote": "Ze begrepen dat dit geen design refresh was. Het was een operationele operatie.",
         "name": "Head of Accreditation",
@@ -333,8 +312,8 @@
   },
   "WhoYouWorkWith": {
     "eyebrow": "Met wie je werkt",
-    "headlineLine1": "Senior-led.",
-    "headlineLine2": "Geen account layer.",
+    "headlineLine1": "Senior, en altijd",
+    "headlineLine2": "direct bereikbaar.",
     "body": "Je werkt altijd rechtstreeks met Karissa en Alex — wij tweeën runnen KB+PM, al zeven jaar. Als een project meer handen nodig heeft, schalen we op met specialisten die onze werkwijze al kennen — zonder ooit een account layer tussen jou en het werk te zetten.",
     "karissa": {
       "role": "Product, strategy, client lead",
@@ -351,7 +330,7 @@
     "eyebrow": "Contact",
     "headlineLine1": "Laten we",
     "headlineLine2": "samen bouwen.",
-    "intro": "kbell + postman is een klein, senior studio in Amsterdam. We brengen producten van idee naar productie — strategy, design en code — voor teams waarvan het idee hun in-house capaciteit is ontgroeid.",
+    "intro": "Geen brief nodig. Bel of mail, grote kans dat we het al eens hebben gezien. Dan kijken we samen hoe we je kunnen helpen.",
     "fullName": "Volledige naam",
     "email": "E-mailadres *",
     "message": "Bericht",
@@ -363,7 +342,7 @@
     "errors": {
       "emailRequired": "Vul een geldig e-mailadres in.",
       "consentRequired": "Bevestig je akkoord voordat je verstuurt.",
-      "generic": "Er ging iets mis. Mail ons op hello@kbpm.nl."
+      "generic": "Er ging iets mis. Mail ons op info@kbpm.nl."
     },
     "success": "Bedankt — je mailprogramma zou moeten openen met het bericht klaar om te versturen.",
     "interests": {
@@ -374,7 +353,7 @@
       "eu-migrate": "EU Migration Plan"
     },
     "detailsEyebrow": "Capabilities and Services",
-    "detailsHeadlineLine1": "Klein studio,",
+    "detailsHeadlineLine1": "Senior team,",
     "detailsHeadlineLine2": "direct contact.",
     "studioPhotoAlt": "kbell + postman studio workspace in Amsterdam",
     "cards": {
@@ -385,21 +364,27 @@
       },
       "email": {
         "label": "Email",
-        "title": "hello@kbpm.nl",
-        "body": "Het beste voor briefs, prototype-links, procurement-vragen en eerste projectcontext."
+        "title": "info@kbpm.nl",
+        "body": "Stuur je idee, een link of een vraag. Wij reageren snel."
       },
       "hours": {
         "label": "Werktijden",
         "title": "CET / CEST",
         "body": "Handige overlap voor Europese teams, agencies, founders en product owners."
       }
+    },
+    "call": {
+      "heading": "Je belt met Karissa",
+      "photoAlt": "Karissa",
+      "phoneDisplay": "06 48 40 34 36",
+      "note": "Vrijdag 17:07? Prima."
     }
   },
   "Services": {
     "indexEyebrow": "Services",
-    "indexHeadline": "Kies waar het product hulp nodig heeft.",
+    "indexHeadline": "Wij helpen je product verder, in elke fase.",
     "explore": "Ontdek {name}",
-    "ctaHeadline": "Niet zeker welk model bij jouw project past?",
+    "ctaHeadline": "Vertel ons waar je staat. Dan kiezen we samen de volgende stap.",
     "detailBreadcrumb": "Services / {name}",
     "whenFits": "Wanneer dit past",
     "leaveWith": "Wat je meeneemt",
@@ -409,38 +394,42 @@
       "validate": {
         "eyebrow": "Clarity & evidence",
         "body": "Voor teams die zekerheid nodig hebben vóór design of development. We helpen het juiste probleem te definiëren, het idee te testen en te bepalen wat het waard is om te bouwen.",
-        "listIntro": "Nuttig wanneer de brief nog vorm krijgt.",
+        "listIntro": "Voor als je het idee scherp wilt krijgen.",
         "when": "Je hebt duidelijkheid nodig vóór je investeert in design of development.",
-        "goal": "Richting voordat je committeert aan bouwen.",
+        "goal": "KB+PM toetst digitale productideeën voor founders, bureaus en bedrijven, vanuit Amsterdam.",
         "panelIntro": "Audits, workshops en feasibility — scroll verder om alle zes langs te lopen.",
-        "outcome": "Een heldere richting en een plan waar je mee verder kunt."
+        "outcome": "Een heldere richting en een plan waar je mee verder kunt.",
+        "metaDescription": "Wij toetsen je productidee voordat je bouwt: audits, workshops en haalbaarheid. Voor founders, bureaus en bedrijven, vanuit Amsterdam."
       },
       "build": {
         "eyebrow": "Product design & build",
         "body": "Voor teams die weten wat ze willen maken en een senior team nodig hebben om het te designen en ontwikkelen. Van prototype tot platform — we shippen gerichte increments richting product-market fit.",
-        "listIntro": "Nuttig wanneer het product echt moet worden.",
+        "listIntro": "Voor als je het idee echt wilt maken.",
         "when": "Je weet wat je wilt maken en hebt een senior team nodig om het te designen en ontwikkelen.",
-        "goal": "Design en development van het product.",
+        "goal": "KB+PM ontwerpt en bouwt MVP's en platforms voor bedrijven en bureaus zonder eigen devteam, vanuit Amsterdam.",
         "panelIntro": "Van prototype tot platform — scroll verder om elke offer langs te lopen.",
-        "outcome": "Een werkend digitaal product klaar voor echte gebruikers."
+        "outcome": "Een werkend digitaal product klaar voor echte gebruikers.",
+        "metaDescription": "Wij ontwerpen en bouwen MVP's en platforms voor bedrijven en bureaus zonder eigen devteam. Van prototype tot live product, vanuit Amsterdam."
       },
       "evolve": {
         "eyebrow": "Improve & scale",
         "body": "Voor live producten die scherpere features, betere performance, slimmere AI, duidelijkere data of een nuttiger ervaring voor echte gebruikers nodig hebben.",
-        "listIntro": "Nuttig wanneer het product live is maar nog niet af.",
+        "listIntro": "Voor als je product live is en verder wil groeien.",
         "when": "Je product is live en je wilt het blijven verbeteren.",
-        "goal": "Verbeter een product dat al in gebruik is.",
+        "goal": "KB+PM ontwikkelt live digitale producten verder met nieuwe features, AI en betere performance, voor teams in Nederland en Europa.",
         "panelIntro": "Features, AI, performance en analytics — scroll verder om elke offer langs te lopen.",
-        "outcome": "Een product dat blijft verbeteren."
+        "outcome": "Een product dat blijft verbeteren.",
+        "metaDescription": "Wij laten je live product meer doen: nieuwe features, AI, snellere performance en heldere data. Voor teams in Nederland en Europa."
       },
       "support": {
         "eyebrow": "Operate & protect",
         "body": "Voor producten die continuïteit na launch nodig hebben: maintenance, hosting, documentatie, security en senior technisch oordeel wanneer het ertoe doet.",
-        "listIntro": "Nuttig wanneer het product gezond moet blijven.",
+        "listIntro": "Voor als je product gezond en veilig moet blijven draaien.",
         "when": "Je hebt een betrouwbare technische partner nodig om alles draaiende te houden.",
-        "goal": "Houd het product stabiel, veilig en ondersteund.",
+        "goal": "KB+PM onderhoudt, host en beveiligt digitale producten na de launch, voor bedrijven in Nederland en Europa.",
         "panelIntro": "Maintenance, hosting, emergencies en fractional CTO — scroll verder om elke offer langs te lopen.",
-        "outcome": "Een stabiel, veilig product waar je niet permanent bovenop hoeft te zitten."
+        "outcome": "Een stabiel, veilig product waar je niet permanent bovenop hoeft te zitten.",
+        "metaDescription": "Wij houden je product gezond en veilig: onderhoud, hosting, security en on-call. Voor bedrijven in Nederland en Europa."
       }
     }
   },
@@ -470,7 +459,28 @@
       "AI": "AI",
       "Platform": "Platform",
       "Technical Sprint": "Technical Sprint"
-    }
+    },
+    "featuredEyebrow": "Uitgelicht",
+    "moreTitle": "Meer dat we hebben gebouwd.",
+    "selectedWork": "Geselecteerd werk",
+    "recentWork": "Recent werk.",
+    "featuredCase": "Uitgelichte case — {year}",
+    "seeFullCase": "Bekijk de hele case",
+    "caseStudy": "case",
+    "relatedCase": "Gerelateerde case",
+    "featuredSpilnewsLine1": "Een videoplatform voor nieuws,",
+    "featuredSpilnewsLine2": "gemaakt voor moderne redacties.",
+    "metaClient": "Klant",
+    "metaYear": "Jaar",
+    "metaService": "Dienst",
+    "metaStack": "Stack",
+    "navOverview": "Overzicht",
+    "navProblem": "Probleem",
+    "navApproach": "Aanpak",
+    "navResult": "Resultaat",
+    "navSections": "Onderdelen van de case",
+    "navTop": "Terug naar boven",
+    "sectionBuild": "Bouw"
   },
   "MobileNav": {
     "menu": "Menu",
@@ -488,7 +498,7 @@
     "howItWorks": "Hoe het werkt",
     "theProcess": "Het proces.",
     "related": "Gerelateerd",
-    "euInfra": "European-first infrastructure",
+    "euInfra": "EU-hosting",
     "nextStep": "Volgende stap"
   },
   "Playground": {
@@ -505,7 +515,7 @@
     "intro": "Start met een €250 scan als je duidelijkheid wilt. Ga Release Ready als je wilt dat we de launch-blockers fiksen."
   },
   "EuropeanFirst": {
-    "eyebrow": "§ European-first infrastructure",
+    "eyebrow": "§ EU-hosting",
     "headline": "Bouw snel, houd je data veilig.",
     "intro": "Start met een Stack Scan als je duidelijkheid wilt. Setup of migratie als de kaart helder is — zonder infra onnodig complex te maken."
   },

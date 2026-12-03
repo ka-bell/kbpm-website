@@ -39,6 +39,7 @@ function stillImage(item: CaseStudy) {
 }
 
 function FeaturedEngagement() {
+  const t = useTranslations("Services");
   const tc = useTranslations("Common");
   const cards = FEATURED_SLUGS.map((slug) => getCase(slug)).filter(
     (item): item is CaseStudy => Boolean(item),
@@ -47,7 +48,7 @@ function FeaturedEngagement() {
   return (
     <section className="kbpm-hi-fi bg-white px-5 py-16 sm:px-6 md:px-10 lg:px-20 lg:py-20">
       <div className="mx-auto flex max-w-[1440px] flex-col gap-8">
-        <SectionEyebrow label="Featured engagement" mark={6} />
+        <SectionEyebrow label={t("featuredEngagement")} mark={6} />
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_413px] lg:items-stretch">
           {cards.map((item) => (
             <article key={item.slug} className="flex h-full flex-col gap-5">
@@ -478,7 +479,7 @@ export function ServiceDetailPage({ service }: { service: ServiceGroup }) {
                       </p>
                     </div>
                     <span className="inline-flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.06em] text-[#1e1e1e]">
-                      Read more
+                      {tc("readMore")}
                       <img
                         src="/hero/arrow-outward-dark.svg"
                         alt=""
@@ -506,7 +507,7 @@ export function ServiceDetailPage({ service }: { service: ServiceGroup }) {
                     </p>
                   </div>
                   <span className="inline-flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.06em] text-[#1e1e1e]">
-                    Read more
+                    {tc("readMore")}
                     <img
                       src="/hero/arrow-outward-dark.svg"
                       alt=""

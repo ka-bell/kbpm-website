@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { getPlaygroundPost } from "@/components/site/playground-data";
 import { PlaygroundPostPage } from "@/views/PlaygroundPostPage";
 import { localizePlaygroundPost } from "@/i18n/localize";
-import { localeAlternates, resolveLocale } from "@/i18n/page-meta";
+import { localeAlternates, openGraphFor, resolveLocale } from "@/i18n/page-meta";
 
 type Props = {
   params: Promise<{ locale: string; slug: string }>;
@@ -18,11 +18,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${post.title} — Playground`,
     description: post.summary,
-    openGraph: {
-      title: `${post.title} — Playground`,
-      description: post.summary,
-    },
-    alternates: localeAlternates(`/playground/${post.slug}`),
+    openGraph: openGraphFor(
+      locale,
+      `/playground/${post.slug}`,
+      `${post.title} — Playground`,
+      post.summary,
+    ),
+    alternates: localeAlternates(`/playground/${post.slug}`, locale),
   };
 }
 

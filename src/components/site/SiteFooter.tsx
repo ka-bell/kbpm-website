@@ -104,6 +104,12 @@ export function SiteFooter({ variant = "dark" }: SiteFooterProps) {
             >
               info@kbpm.nl
             </a>
+            <a
+              href="tel:+31648403436"
+              className={`mt-0.5 inline-block text-[14px] leading-5 transition-opacity hover:opacity-70 ${email} ${interactivePe}`}
+            >
+              {t("phoneDisplay")}
+            </a>
           </div>
 
           <div className="col-span-2 flex flex-wrap gap-x-10 gap-y-8 md:col-span-5 md:col-start-8 md:justify-end md:gap-x-[6.2rem] md:gap-y-10">
