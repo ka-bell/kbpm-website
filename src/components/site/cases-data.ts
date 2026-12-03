@@ -47,6 +47,11 @@ export type CaseStudy = {
     afterBuild?: "two-full" | "full-pair" | "pair" | "pair-full";
   };
   results: { value: string; label: string }[];
+  /**
+   * Results row right under the case intro (2–3 items). Empty = not rendered.
+   * `[X]` values are placeholders: `npm run build` warns while any remain.
+   */
+  headlineResults: { value: string; label: string }[];
   quote: { text: string; name: string; role: string };
 };
 
@@ -127,6 +132,10 @@ export const cases: CaseStudy[] = [
         caption: "Product — desktop SpilNews article",
         ratio: "aspect-[1296/700]",
       },
+    ],
+    headlineResults: [
+      { value: "[X]", label: "[resultaat 1]" },
+      { value: "[X]", label: "[resultaat 2]" },
     ],
     results: [
       { value: "MVP", label: "Successfully launched" },
@@ -213,6 +222,10 @@ export const cases: CaseStudy[] = [
         ratio: "aspect-[1296/700]",
       },
     ],
+    headlineResults: [
+      { value: "[X]", label: "[resultaat 1]" },
+      { value: "[X]", label: "[resultaat 2]" },
+    ],
     results: [
       { value: "Interactive", label: "Product discovery experience" },
       { value: "Structured", label: "Manufacturer database" },
@@ -257,6 +270,10 @@ export const cases: CaseStudy[] = [
       { src: "/assets/case-sea.jpg", caption: "Network graph — people, organisations, and topics mapped together", ratio: "aspect-[16/10]" },
       { src: "/assets/case-sea.jpg", caption: "Community detection — emerging clusters and relationships", ratio: "aspect-[4/5]" },
       { src: "/assets/case-sea.jpg", caption: "Trend exploration — strategic research through interactive data", ratio: "aspect-[4/5]" },
+    ],
+    headlineResults: [
+      { value: "[X]", label: "[resultaat 1]" },
+      { value: "[X]", label: "[resultaat 2]" },
     ],
     results: [
       { value: "Graphs", label: "Interactive knowledge maps" },
@@ -333,6 +350,10 @@ export const cases: CaseStudy[] = [
         ratio: "aspect-[1296/700]",
       },
     ],
+    headlineResults: [
+      { value: "[X]", label: "[resultaat 1]" },
+      { value: "[X]", label: "[resultaat 2]" },
+    ],
     results: [
       { value: "Live", label: "City experiences launched" },
       { value: "2", label: "Destinations implemented" },
@@ -377,6 +398,10 @@ export const cases: CaseStudy[] = [
       { src: "/assets/case-academion.jpg", caption: "Review dashboard — every artefact, every state", ratio: "aspect-[16/10]" },
       { src: "/assets/case-academion.jpg", caption: "Reviewer view — scoped, focused, offline-ready", ratio: "aspect-[4/5]" },
       { src: "/assets/case-academion.jpg", caption: "Type system — heavy on tables, light on decoration", ratio: "aspect-[4/5]" },
+    ],
+    headlineResults: [
+      { value: "[X]", label: "[resultaat 1]" },
+      { value: "[X]", label: "[resultaat 2]" },
     ],
     results: [
       { value: "+85%", label: "Team hours saved" },
@@ -467,6 +492,10 @@ export const cases: CaseStudy[] = [
         ratio: "aspect-[1296/700]",
       },
     ],
+    headlineResults: [
+      { value: "[X]", label: "[resultaat 1]" },
+      { value: "[X]", label: "[resultaat 2]" },
+    ],
     results: [
       { value: "1 flow", label: "Request → book → pay" },
       { value: "Studio", label: "Calendar + bookings ops" },
@@ -551,6 +580,10 @@ export const cases: CaseStudy[] = [
         ratio: "aspect-[1296/700]",
       },
     ],
+    headlineResults: [
+      { value: "[X]", label: "[resultaat 1]" },
+      { value: "[X]", label: "[resultaat 2]" },
+    ],
     results: [
       { value: "National", label: "Platform launch" },
       { value: "End-to-end", label: "Ticket to results flow" },
@@ -628,6 +661,10 @@ export const cases: CaseStudy[] = [
         caption: "Closing visual — Scooply AI",
         ratio: "aspect-[1296/700]",
       },
+    ],
+    headlineResults: [
+      { value: "[X]", label: "[resultaat 1]" },
+      { value: "[X]", label: "[resultaat 2]" },
     ],
     results: [
       { value: "Brand", label: "Identity + type system" },
@@ -711,6 +748,10 @@ export const cases: CaseStudy[] = [
         ratio: "aspect-[1296/700]",
       },
     ],
+    headlineResults: [
+      { value: "[X]", label: "[resultaat 1]" },
+      { value: "[X]", label: "[resultaat 2]" },
+    ],
     results: [
       { value: "Mobile", label: "Product experience" },
       { value: "Brand", label: "Identity system" },
@@ -793,6 +834,10 @@ export const cases: CaseStudy[] = [
         caption: "Product — battles and challenges",
         ratio: "aspect-[1296/700]",
       },
+    ],
+    headlineResults: [
+      { value: "[X]", label: "[resultaat 1]" },
+      { value: "[X]", label: "[resultaat 2]" },
     ],
     results: [
       { value: "System", label: "Brand + product UI" },

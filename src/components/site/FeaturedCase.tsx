@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { Link } from "@/components/Link";
 import { Reveal } from "./Reveal";
 import { SectionEyebrow } from "./SectionEyebrow";
@@ -8,14 +9,14 @@ import { getCase } from "./cases-data";
  * Featured portfolio item — desktop Figma 3626:4468; mobile 3674:2798.
  */
 export function FeaturedCase() {
+  const t = useTranslations("Work");
   const c = getCase("spilnews");
   const serviceTag = c?.serviceSlug ? c.serviceSlug : "build";
   const industryTag = c?.industry?.split("/")[0]?.trim() ?? "Media";
   const overlayTitle = (
     <>
-      A video-native news platform
-      <br className="md:hidden" />{" "}
-      Gen Z actually owns.
+      {t("featuredSpilnewsLine1")}
+      <br className="md:hidden" /> {t("featuredSpilnewsLine2")}
     </>
   );
 
@@ -27,7 +28,7 @@ export function FeaturedCase() {
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="flex flex-col gap-4 md:gap-5">
               <SectionEyebrow
-                label={`Featured case — ${c?.year ?? "2025"}`}
+                label={t("featuredCase", { year: c?.year ?? "2025" })}
                 mark={6}
               />
               <h2
@@ -48,7 +49,7 @@ export function FeaturedCase() {
               params={{ slug: c?.slug ?? "spilnews" }}
               className="hidden h-[55px] items-center justify-center rounded-full border border-[#d9d9d9] px-6 font-mono text-[14px] uppercase leading-[1.35] tracking-[-0.03em] text-[#1e1e1e] transition-opacity hover:opacity-70 md:inline-flex"
             >
-              See the full case
+              {t("seeFullCase")}
             </Link>
           </div>
         </Reveal>

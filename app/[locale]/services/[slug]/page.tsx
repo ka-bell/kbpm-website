@@ -8,7 +8,9 @@ import {
 } from "@/components/site/service-offerings";
 import { ServiceDetailPage } from "@/views/ServiceDetailPage";
 import { redirect } from "@/i18n/navigation";
-import { localeAlternates, resolveLocale } from "@/i18n/page-meta";
+import { localeAlternates, openGraphFor, resolveLocale } from "@/i18n/page-meta";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbLd, serviceLd } from "@/lib/structured-data";
 
 type Props = {
   params: Promise<{ locale: string; slug: string }>;
@@ -26,12 +28,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
   return {
     title: service.name,
-    description: t("when"),
-    openGraph: {
-      title: `${service.name} — kbell + postman`,
-      description: t("goal"),
-    },
-    alternates: localeAlternates(`/services/${service.slug}`),
+    description: t("metaDescription"),
+    openGraph: openGraphFor(
+      locale,
+      `/services/${service.slug}`,
+      `${service.name} — KB+PM`,
+      t("metaDescription"),
+    ),
+    alternates: localeAlternates(`/services/${service.slug}`, locale),
   };
 }
 
@@ -54,5 +58,27 @@ export default async function Page({ params }: Props) {
   const service = getServiceOffering(slug);
   if (!service) notFound();
 
-  return <ServiceDetailPage service={service} />;
+  const t = await getTranslations({ locale: resolved, namespace: "Services" });
+  const tc = await getTranslations({ locale: resolved, namespace: "Common" });
+  const path = `/services/${service.slug}`;
+  return (
+    <>
+      <JsonLd
+        data={[
+          serviceLd({
+            locale: resolved,
+            path,
+            name: `${service.name} — KB+PM`,
+            description: t(`groups.${service.slug}.metaDescription`),
+          }),
+          breadcrumbLd(resolved, [
+            { name: tc("home"), path: "/" },
+            { name: tc("allServices"), path: "/services" },
+            { name: service.name, path },
+          ]),
+        ]}
+      />
+      <ServiceDetailPage service={service} />
+    </>
+  );
 }

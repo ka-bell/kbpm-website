@@ -38,7 +38,7 @@ export function ContactPage({ interest }: { interest?: string }) {
       (
         [
           { key: "studio" as const, href: undefined },
-          { key: "email" as const, href: "mailto:hello@kbpm.nl" },
+          { key: "email" as const, href: "mailto:info@kbpm.nl" },
           { key: "hours" as const, href: undefined },
         ] as const
       ).map((card) => ({
@@ -119,7 +119,7 @@ export function ContactPage({ interest }: { interest?: string }) {
                       letterSpacing: "-0.03em",
                     }}
                   >
-                    {t("headlineLine1")}
+                    {t("headlineLine1")}{" "}
                     <br />
                     {t("headlineLine2")}
                   </h1>
@@ -134,10 +134,37 @@ export function ContactPage({ interest }: { interest?: string }) {
           </div>
         </section>
 
-        <section className="mx-auto max-w-[1440px] px-6 pb-16 pt-6 md:px-20 md:pb-20 md:pt-10">
-          <Reveal>
+        <section className="mx-auto flex max-w-[1440px] flex-col gap-10 px-6 pb-16 pt-6 md:px-20 md:pb-20 md:pt-10 lg:flex-row-reverse lg:items-start lg:justify-between lg:gap-16">
+          {/* Who you'll call — above the form on mobile, beside it on desktop */}
+          <Reveal className="lg:w-[18rem] lg:shrink-0">
+            <div className="flex items-center gap-5">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/team/karissa-contact.jpg"
+                alt={t("call.photoAlt")}
+                width={80}
+                height={80}
+                className="size-20 shrink-0 rounded-full object-cover"
+              />
+              <div className="flex flex-col gap-1">
+                <p className="text-[18px] font-medium leading-[1.2] tracking-[-0.02em] text-white">
+                  {t("call.heading")}
+                </p>
+                <a
+                  href="tel:+31648403436"
+                  className="text-[18px] leading-[1.2] tracking-[-0.02em] text-white underline decoration-solid underline-offset-2 transition-opacity hover:opacity-80"
+                >
+                  {t("call.phoneDisplay")}
+                </a>
+                <p className="text-[14px] leading-[1.3] text-white/60">
+                  {t("call.note")}
+                </p>
+              </div>
+            </div>
+          </Reveal>
+          <Reveal className="min-w-0 flex-1">
             <form
-              action="mailto:hello@kbpm.nl"
+              action="mailto:info@kbpm.nl"
               method="post"
               encType="text/plain"
               onSubmit={onSubmit}
@@ -251,7 +278,7 @@ export function ContactPage({ interest }: { interest?: string }) {
                 lineHeight: 1.1,
               }}
             >
-              {t("detailsHeadlineLine1")}
+              {t("detailsHeadlineLine1")}{" "}
               <br />
               {t("detailsHeadlineLine2")}
             </h2>

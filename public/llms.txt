@@ -1,0 +1,26 @@
+# KB+PM (Kbell & Postman)
+
+> KB+PM is a digital product studio in Amsterdam, run by Karissa and Alex. We turn plans into digital products people actually use, and keep them running. We work for founders, agencies and companies across the Netherlands and Europe. EU hosting is available on request.
+
+> KB+PM is een digitale productstudio in Amsterdam, gerund door Karissa en Alex. Wij maken van plannen digitale producten die mensen echt gebruiken, en houden ze draaiende. Voor founders, bureaus en bedrijven in Nederland en Europa. EU-hosting is mogelijk als je dat wilt.
+
+## Four phases / Vier fases
+
+- [Validate](https://kbpm.nl/services/validate): test a product idea before you build (audits, workshops, feasibility). / Je idee toetsen voordat je bouwt.
+- [Build](https://kbpm.nl/services/build): design and build MVPs and platforms, for teams without an in-house dev team. / MVP's en platforms ontwerpen en bouwen.
+- [Evolve](https://kbpm.nl/services/evolve): new features, AI, performance and analytics for live products. / Live producten verder ontwikkelen.
+- [Support](https://kbpm.nl/services/support): maintenance, hosting, security and on-call after launch. / Onderhoud, hosting en security na de launch.
+
+## More / Meer
+
+- [Work / Werk](https://kbpm.nl/work): selected cases (Staatsloterij, SpilNews/Mediahuis, HopPlay, Mix Interiors, Blink).
+- [Go-to-Market](https://kbpm.nl/go-to-market): get a vibecoded app launch-ready.
+- [EU hosting / EU-hosting](https://kbpm.nl/european-first-infrastructure): host your product and data in Europe.
+- [About / Over ons](https://kbpm.nl/about) · Nederlands: [kbpm.nl/nl](https://kbpm.nl/nl)
+
+## Contact
+
+- Phone / Telefoon: +31 6 48 40 34 36 (Karissa)
+- Email: info@kbpm.nl
+- Address / Adres: Jan van Galenstraat 122, 1056 CA Amsterdam, NL
+- [Contact page](https://kbpm.nl/contact)

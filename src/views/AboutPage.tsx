@@ -10,27 +10,6 @@ import { WhoYouWorkWith } from "@/components/site/WhoYouWorkWith";
 const CAPABILITY_KEYS = ["product", "design", "engineering", "infra"] as const;
 const TESTIMONIAL_META = [
   {
-    key: "t1" as const,
-    tint: "#c9ff6e",
-    ink: "text-[#1e1e1e]",
-    border: "border-[#1e1e1e]/15",
-    column: "left" as const,
-  },
-  {
-    key: "t2" as const,
-    tint: "#ff1c77",
-    ink: "text-white",
-    border: "border-white/25",
-    column: "right" as const,
-  },
-  {
-    key: "t3" as const,
-    tint: "#c7b0fe",
-    ink: "text-[#1e1e1e]",
-    border: "border-[#1e1e1e]/15",
-    column: "right" as const,
-  },
-  {
     key: "t4" as const,
     tint: "#fe6337",
     ink: "text-white",
@@ -221,7 +200,7 @@ export function AboutPage() {
                     fontWeight: 500,
                   }}
                 >
-                  {t("headlineLine1")}
+                  {t("headlineLine1")}{" "}
                   <br />
                   {t("headlineLine2")}
                 </h1>
@@ -343,8 +322,7 @@ export function AboutPage() {
                     {t("capabilitiesHeadline")}
                   </h2>
                   <p className="max-w-xl text-[16px] leading-[1.35] tracking-[-0.02em] text-[#6b6b6b] md:text-[18px]">
-                    {t("capabilitiesBody")}{" "}
-                    {t("capabilitiesBodyScrub")}
+                    {t("capabilitiesBody")}
                   </p>
                 </div>
               </Reveal>

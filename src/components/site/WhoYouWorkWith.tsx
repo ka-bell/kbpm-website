@@ -38,7 +38,7 @@ export function WhoYouWorkWith() {
                 fontWeight: 500,
               }}
             >
-              {t("headlineLine1")}
+              {t("headlineLine1")}{" "}
               <br />
               {t("headlineLine2")}
             </h2>

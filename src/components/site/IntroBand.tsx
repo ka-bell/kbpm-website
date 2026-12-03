@@ -24,9 +24,7 @@ export function IntroBand() {
               fontWeight: 400,
             }}
           >
-            {t("bodyBefore")}{" "}
-            <strong className="font-medium">{t("trusties")}</strong>
-            {t("bodyAfter")}
+            {t("body")}
           </p>
 
           <div className="flex shrink-0 flex-wrap items-center gap-4 lg:pt-0.5">

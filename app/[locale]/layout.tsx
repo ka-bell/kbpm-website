@@ -5,6 +5,9 @@ import type { Metadata } from "next";
 import { SiteChrome } from "@/components/site/SiteChrome";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
 import { routing } from "@/i18n/routing";
+import { getSiteUrl } from "@/i18n/site";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { organizationLd } from "@/lib/structured-data";
 
 type Props = {
   children: React.ReactNode;
@@ -25,6 +28,7 @@ export async function generateMetadata({
   const meta = messages.Meta;
 
   return {
+    metadataBase: new URL(getSiteUrl()),
     title: {
       default: meta.titleDefault,
       template: meta.titleTemplate,
@@ -75,6 +79,7 @@ export default async function LocaleLayout({ children, params }: Props) {
         />
       </head>
       <body>
+        <JsonLd data={organizationLd(locale)} />
         <NextIntlClientProvider messages={messages}>
           <SmoothScroll>
             <SiteChrome>{children}</SiteChrome>
